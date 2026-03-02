@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smile Dental Clinic – New Delhi</title>
+    <meta name="description"
+        content="Best dental clinic in New Delhi. Root canal, implants, braces, whitening & family dentistry. Book appointment today!" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <style>
+        :root {
+            --primary: #0d9488;
+            --primary-dark: #0f766e;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --gray: #64748b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 100%;
+            /* good base for rem/em */
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: var(--light);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* ─────────────── Header / Nav ─────────────── */
+        header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            transition: background 0.3s;
+        }
+
+        header.scrolled {
+            background: rgba(255, 255, 255, 0.98);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: clamp(0.8rem, 4vw, 1rem) 5%;
+        }
+
+        .logo {
+            font-size: clamp(1.4rem, 5vw, 1.6rem);
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo span {
+            color: var(--primary-dark);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: clamp(1.2rem, 4vw, 2.2rem);
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: clamp(0.95rem, 3vw, 1rem);
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .btn-cta {
+            background: var(--primary);
+            color: white;
+            padding: clamp(0.6rem, 3vw, 0.65rem) clamp(1.2rem, 4vw, 1.4rem);
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: clamp(0.95rem, 3vw, 1rem);
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .btn-cta:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Mobile menu toggle */
+        .menu-toggle {
+            display: none;
+            font-size: clamp(1.6rem, 6vw, 1.8rem);
+            cursor: pointer;
+            color: var(--dark);
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                align-items: center;
+                padding: clamp(1.5rem, 6vw, 2rem) 0;
+                gap: clamp(1.2rem, 5vw, 1.8rem);
+                transform: translateY(-120%);
+                transition: transform 0.4s ease;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            }
+
+            .nav-links.active {
+                transform: translateY(0);
+            }
+
+            .nav-links a {
+                font-size: clamp(1.1rem, 4.5vw, 1.2rem);
+            }
+        }
+
+        /* ─────────────── Hero ─────────────── */
+        #hero {
+            min-height: 80vh;
+            /* better than fixed 100vh on mobile */
+            background: linear-gradient(rgba(13, 148, 136, 0.65), rgba(164, 191, 189, 0.55)),
+                url("istockphoto-1419156177-612x612.jpg") center/cover no-repeat;
+            color: white;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            padding: clamp(5rem, 15vw, 8rem) 5% clamp(3rem, 10vw, 5rem);
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.2rem, 9vw, 4.5rem);
+            line-height: 1.1;
+            margin-bottom: clamp(1rem, 4vw, 1.2rem);
+        }
+
+        .hero p {
+            font-size: clamp(1.05rem, 4vw, 1.3rem);
+            margin-bottom: clamp(1.5rem, 5vw, 2rem);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* ─────────────── General sections ─────────────── */
+        section {
+            padding: clamp(4rem, 12vw, 7rem) 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: clamp(1.8rem, 6vw, 2.5rem);
+            margin-bottom: clamp(0.8rem, 3vw, 1rem);
+            color: var(--primary-dark);
+        }
+
+        h2 span {
+            color: var(--primary);
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: clamp(1.5rem, 5vw, 2.5rem);
+            margin-top: clamp(2rem, 6vw, 4rem);
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .card img {
+            width: 100%;
+            height: clamp(180px, 35vw, 240px);
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: clamp(1.2rem, 4vw, 1.8rem);
+            text-align: center;
+        }
+
+        .card h3 {
+            margin-bottom: 0.8rem;
+            color: var(--primary-dark);
+            font-size: clamp(1.15rem, 4vw, 1.35rem);
+        }
+
+        .service-icon {
+            font-size: clamp(2.4rem, 8vw, 3.2rem);
+            color: var(--primary);
+            margin-bottom: clamp(0.8rem, 3vw, 1.2rem);
+        }
+
+        /* Testimonials */
+        .testimonial {
+            background: white;
+            padding: clamp(1.2rem, 4vw, 2rem);
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            font-style: italic;
+            font-size: clamp(0.95rem, 3.5vw, 1.05rem);
+        }
+
+        /* CTA */
+        #cta {
+            background: var(--primary);
+            color: white;
+            text-align: center;
+        }
+
+        #cta .btn-cta {
+            background: white;
+            color: var(--primary);
+            font-size: clamp(1rem, 4vw, 1.2rem);
+            padding: clamp(0.8rem, 3.5vw, 1rem) clamp(1.8rem, 6vw, 2.5rem);
+            margin: clamp(1rem, 4vw, 1.5rem) 0;
+            display: inline-block;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: clamp(3rem, 10vw, 4rem) 5% 2rem;
+            text-align: center;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: clamp(2rem, 6vw, 3rem);
+            max-width: 1200px;
+            margin: 0 auto 3rem;
+        }
+
+        .social a {
+            color: white;
+            font-size: clamp(1.4rem, 5vw, 1.6rem);
+            margin: 0 0.8rem;
+            transition: color 0.3s;
+        }
+
+        .social a:hover {
+            color: var(--primary);
+        }
+
+        /* ─────────────── Extra small screens ─────────────── */
+        @media (max-width: 480px) {
+            nav {
+                padding: 0.8rem 4%;
+            }
+
+            section {
+                padding-left: 4%;
+                padding-right: 4%;
+            }
+
+            .grid-3 {
+                gap: 1.8rem;
+            }
+        }
+
+        /* Tablets & up */
+        @media (min-width: 769px) {
+            .nav-links {
+                transform: none !important;
+            }
+
+            /* disable mobile menu transform */
+            .menu-toggle {
+                display: none;
+            }
+        }
+
+        /* Larger screens – cap container */
+        @media (min-width: 1200px) {
+
+            nav,
+            section {
+                padding-left: 0;
+                padding-right: 0;
+            }
+        }
+        .fix{
+            padding-bottom: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <nav>
+            <div class="logo">Smile<span>Dental</span></div>
+
+            <ul class="nav-links">
+                <li><a href="#hero" class="active">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#testimonials">Reviews</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <a href="https://wa.me/919999999999?text=Hi%20I%20want%20to%20book%20an%20appointment" class="btn-cta"
+                target="_blank">Book Now</a>
+
+            <div class="menu-toggle"><i class="fas fa-bars"></i></div>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section id="hero">
+        <div class="hero-content">
+            <h1>Your Smile, Our Passion</h1>
+            <p class="fix">Modern dental care in New Delhi with advanced technology and gentle touch. Serving families
+                since 2015.</p>
+            <a href="https://wa.me/919999999999?text=Hi%20I%20want%20to%20book%20an%20appointment" class="btn-cta"
+                style="font-size:1.2rem; padding:1rem 2.5rem;">Book Appointment →</a>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+        <h2>Welcome to <span>Smile Dental Clinic</span></h2>
+        <p style="text-align:center; max-width:800px; margin:0 auto 3rem; color:var(--gray);">
+            We are a team of experienced dentists committed to providing pain-free, high-quality dental treatments in a
+            warm and friendly environment. Located in the heart of New Delhi.
+        </p>
+
+        <div class="grid-3">
+            <div class="card">
+                <div class="card-content">
+                    <i class="fas fa-tooth service-icon"></i>
+                    <h3>20+ Years Experience</h3>
+                    <p>Trusted by thousands of happy patients across Delhi NCR.</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-content">
+                    <i class="fas fa-shield-virus service-icon"></i>
+                    <h3>Strict Hygiene</h3>
+                    <p>100% sterilized instruments & WHO-compliant protocols.</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-content">
+                    <i class="fas fa-clock service-icon"></i>
+                    <h3>Easy Booking</h3>
+                    <p>Book via WhatsApp, phone or our quick form — we reply fast.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" style="background:#f8fafc;">
+        <h2>Our <span>Services</span></h2>
+        <div class="grid-3">
+            <div class="card">
+                <img src="Root-Canal-Treatment-2x-1.jpg"
+                    alt="Root Canal">
+                <div class="card-content">
+                    <h3>Root Canal Treatment</h3>
+                    <p>Painless single-sitting RCTs with advanced rotary systems.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="about-dental-implants.webp"
+                    alt="Dental Implants">
+                <div class="card-content">
+                    <h3>Dental Implants</h3>
+                    <p>Natural-looking implants with lifetime warranty options.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="65ee9ad566cb99503d398028_Orthodontics.webp"
+                    alt="Braces">
+                <div class="card-content">
+                    <h3>Braces & Aligners</h3>
+                    <p>Metal, ceramic & Invisalign – straight smiles for all ages.</p>
+                </div>
+            </div>
+            <!-- Add 2–3 more cards if needed -->
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials">
+        <h2>What Our <span>Patients Say</span></h2>
+        <div class="grid-3">
+            <div class="testimonial">
+                <p>“Best dental experience ever! Painless root canal and very caring staff.”</p>
+                <p style="margin-top:1rem; font-weight:600; color:var(--primary);">— Priya S., South Delhi</p>
+            </div>
+            <div class="testimonial">
+                <p>“My kids love going to the dentist now. Highly recommended for family dentistry.”</p>
+                <p style="margin-top:1rem; font-weight:600; color:var(--primary);">— Amit K., East Delhi</p>
+            </div>
+            <div class="testimonial">
+                <p>“Professional, clean clinic and transparent pricing. Got my smile back!”</p>
+                <p style="margin-top:1rem; font-weight:600; color:var(--primary);">— Neha R., Gurgaon</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section id="cta">
+        <h2 style="color:white;">Ready for a Healthy Smile?</h2>
+        <p style="margin:1.5rem auto; max-width:600px;">Book your appointment today — we're here to help!</p>
+        <a href="https://wa.me/919999999999?text=Hi%20I%20want%20to%20book%20an%20appointment" class="btn-cta">WhatsApp
+            Now</a>
+        <br><br>
+        <p>Or call us: <strong>+91 99999 99999</strong></p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <h3>Smile Dental Clinic</h3>
+                <p>123 Main Road, Near Metro Station<br>Greater Kailash, New Delhi - 110048</p>
+            </div>
+            <div>
+                <h3>Quick Links</h3>
+                <ul style="list-style:none; line-height:2.2;">
+                    <li><a href="#services" style="color:#cbd5e1; text-decoration:none;">Services</a></li>
+                    <li><a href="#about" style="color:#cbd5e1; text-decoration:none;">About Us</a></li>
+                    <li><a href="#testimonials" style="color:#cbd5e1; text-decoration:none;">Reviews</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3>Contact</h3>
+                <p><i class="fas fa-phone"></i> +91 99999 99999</p>
+                <p><i class="fas fa-envelope"></i> hello@smiledental.in</p>
+                <p><i class="fas fa-clock"></i> Mon–Sat: 10 AM – 8 PM</p>
+            </div>
+        </div>
+        <div class="social">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+        </div>
+        <p style="margin-top:2rem; font-size:0.9rem; opacity:0.8;">
+            © 2026 Smile Dental Clinic. All rights reserved.
+        </p>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const toggle = document.querySelector('.menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
+
+        toggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Active link on scroll (simple version)
+        const sections = document.querySelectorAll('section[id]');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 200;
+                if (scrollY >= sectionTop) current = section.getAttribute('id');
+            });
+
+            document.querySelectorAll('.nav-links a').forEach(a => {
+                a.classList.remove('active');
+                if (a.getAttribute('href') === `#${current}`) a.classList.add('active');
+            });
+
+            // Header shadow
+            document.querySelector('header').classList.toggle('scrolled', scrollY > 50);
+        });
+    </script>
+</body>
+
+</html>
